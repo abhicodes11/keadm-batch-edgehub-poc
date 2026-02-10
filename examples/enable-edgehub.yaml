@@ -1,0 +1,27 @@
+apiVersion: batch.kubeedge.io/v1alpha1
+kind: BatchConfig
+
+nodes:
+  - nodeName: factory-edge-1
+    ip: 192.168.1.10
+    sshPort: 22
+    sshUser: root
+    sshKeyPath: ~/.ssh/id_rsa
+
+  - nodeName: factory-edge-2
+    ip: 192.168.1.11
+    sshPort: 22
+    sshUser: root
+    sshKeyPath: ~/.ssh/id_rsa
+
+# Re-enable EdgeHub to restore cloud-edge communication
+configUpdates:
+  modules.edgeHub.enable: true
+
+keadmBinDir: /usr/local/bin
+autoRestart: true
+
+batchSettings:
+  maxParallelNodes: 2
+  timeout: 60s
+  continueOnError: true

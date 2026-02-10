@@ -1,0 +1,50 @@
+apiVersion: batch.kubeedge.io/v1alpha1
+kind: BatchConfig
+
+# Edge nodes to process
+nodes:
+  - nodeName: factory-edge-1
+    ip: 192.168.1.10
+    sshPort: 22
+    sshUser: root
+    sshKeyPath: ~/.ssh/id_rsa
+
+  - nodeName: factory-edge-2
+    ip: 192.168.1.11
+    sshPort: 22
+    sshUser: root
+    sshKeyPath: ~/.ssh/id_rsa
+
+  - nodeName: factory-edge-3
+    ip: 192.168.1.12
+    sshPort: 22
+    sshUser: root
+    sshKeyPath: ~/.ssh/id_rsa
+
+  - nodeName: warehouse-edge-1
+    ip: 192.168.1.20
+    sshPort: 22
+    sshUser: root
+    sshKeyPath: ~/.ssh/id_rsa
+
+  - nodeName: warehouse-edge-2
+    ip: 192.168.1.21
+    sshPort: 22
+    sshUser: root
+    sshKeyPath: ~/.ssh/id_rsa
+
+# Disable EdgeHub to free bandwidth for critical data transfer
+configUpdates:
+  modules.edgeHub.enable: false
+
+# keadm binary location on edge nodes
+keadmBinDir: /usr/local/bin
+
+# Restart edgecore after config update
+autoRestart: true
+
+# Batch execution settings
+batchSettings:
+  maxParallelNodes: 3
+  timeout: 60s
+  continueOnError: true
